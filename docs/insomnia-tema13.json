@@ -1,0 +1,442 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-15T15:30:00.000Z",
+  "__export_source": "insomnia.desktop.app:v10.0.0",
+  "resources": [
+    {
+      "_id": "wrk_examen",
+      "_type": "workspace",
+      "name": "Examen LP2 · Tema 13",
+      "scope": "collection",
+      "description": "REST + SOAP. Usuarios: admin/admin123 (ADMIN), operador/oper123 (OPERADOR)."
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_examen",
+      "name": "Base Environment",
+      "data": {
+        "base": "http://localhost:8080"
+      }
+    },
+    {
+      "_id": "fld_13",
+      "_type": "request_group",
+      "parentId": "wrk_examen",
+      "name": "Tema 13 · Clases prácticas"
+    },
+    {
+      "_id": "req_001",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "00 Login (sesión) admin",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/auth/login",
+      "authentication": {},
+      "description": "Opcional: las demás peticiones usan Basic Auth.",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}"
+      }
+    },
+    {
+      "_id": "req_002",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "01 Listar clases · 200",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/clases-practicas",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_003",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "02 Buscar por id 1 · 200",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/clases-practicas/1",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_004",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "03 Buscar id inexistente · 404",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/clases-practicas/999",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_005",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "04 Crear clase · 201 + Location",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/clases-practicas",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CLS-0006\",\n  \"alumnoNombre\": \"Johan Pillajo\",\n  \"fecha\": \"2026-12-21\",\n  \"hora\": 9,\n  \"duracionHoras\": 2,\n  \"estado\": \"AGENDADA\",\n  \"vehiculoId\": 2\n}"
+      }
+    },
+    {
+      "_id": "req_006",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "05 Crear inválida · 400 (Bean Validation)",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/clases-practicas",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CL-1\",\n  \"alumnoNombre\": \"J4\",\n  \"fecha\": null,\n  \"hora\": 21,\n  \"duracionHoras\": 3,\n  \"estado\": \"PENDIENTE\",\n  \"vehiculoId\": null\n}"
+      }
+    },
+    {
+      "_id": "req_007",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "06 Crear choque de horario · 409 (regla)",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/clases-practicas",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "PBA-1234 ya tiene CLS-0002 AGENDADA el 2026-12-18 a las 10.",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CLS-0007\",\n  \"alumnoNombre\": \"Pedro Ruiz\",\n  \"fecha\": \"2026-12-18\",\n  \"hora\": 10,\n  \"duracionHoras\": 1,\n  \"estado\": \"AGENDADA\",\n  \"vehiculoId\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_008",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "07 Crear código duplicado · 409",
+      "method": "POST",
+      "url": "{{ _.base }}/api/v1/clases-practicas",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CLS-0001\",\n  \"alumnoNombre\": \"Johan Pillajo\",\n  \"fecha\": \"2026-12-22\",\n  \"hora\": 9,\n  \"duracionHoras\": 2,\n  \"estado\": \"AGENDADA\",\n  \"vehiculoId\": 2\n}"
+      }
+    },
+    {
+      "_id": "req_009",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "08 Editar clase 2 · 200",
+      "method": "PUT",
+      "url": "{{ _.base }}/api/v1/clases-practicas/2",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CLS-0002\",\n  \"alumnoNombre\": \"Carlos Andrés Pérez\",\n  \"fecha\": \"2026-12-18\",\n  \"hora\": 11,\n  \"duracionHoras\": 2,\n  \"estado\": \"AGENDADA\",\n  \"vehiculoId\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_010",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "09 Editar inexistente · 404",
+      "method": "PUT",
+      "url": "{{ _.base }}/api/v1/clases-practicas/999",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CLS-0006\",\n  \"alumnoNombre\": \"Johan Pillajo\",\n  \"fecha\": \"2026-12-21\",\n  \"hora\": 9,\n  \"duracionHoras\": 2,\n  \"estado\": \"AGENDADA\",\n  \"vehiculoId\": 2\n}"
+      }
+    },
+    {
+      "_id": "req_011",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "10 Listar SIN autenticación · 401",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/clases-practicas",
+      "authentication": {},
+      "description": "",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_012",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "11 Eliminar como OPERADOR · 403",
+      "method": "DELETE",
+      "url": "{{ _.base }}/api/v1/clases-practicas/1",
+      "authentication": {
+        "type": "basic",
+        "username": "operador",
+        "password": "oper123"
+      },
+      "description": "",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_013",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "12 Eliminar como ADMIN · 204",
+      "method": "DELETE",
+      "url": "{{ _.base }}/api/v1/clases-practicas/6",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "Usa el id que devolvió la petición 04.",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_014",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "13 Vehículos (select)",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/vehiculos",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_015",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "14 SOAP WSDL",
+      "method": "GET",
+      "url": "{{ _.base }}/ws/clases-practicas?wsdl",
+      "authentication": {},
+      "description": "",
+      "headers": [],
+      "body": {}
+    },
+    {
+      "_id": "req_016",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "15 SOAP consultarClasePorCodigo · existe",
+      "method": "POST",
+      "url": "{{ _.base }}/ws/clases-practicas",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        }
+      ],
+      "body": {
+        "mimeType": "application/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:s=\"http://soap.examen.itq.com/clases-practicas\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <s:consultarClasePorCodigo>\n         <codigo>CLS-0001</codigo>\n      </s:consultarClasePorCodigo>\n   </soapenv:Body>\n</soapenv:Envelope>"
+      }
+    },
+    {
+      "_id": "req_017",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "16 SOAP consultarClasePorCodigo · SOAP Fault",
+      "method": "POST",
+      "url": "{{ _.base }}/ws/clases-practicas",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "description": "",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        }
+      ],
+      "body": {
+        "mimeType": "application/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:s=\"http://soap.examen.itq.com/clases-practicas\">\n   <soapenv:Header/>\n   <soapenv:Body>\n      <s:consultarClasePorCodigo>\n         <codigo>CLS-9999</codigo>\n      </s:consultarClasePorCodigo>\n   </soapenv:Body>\n</soapenv:Envelope>"
+      }
+    },
+    {
+      "_id": "req_x13_0",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "17 Disponibilidad del vehiculo · 200",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/clases-practicas/disponibilidad?vehiculoId=1&fecha=2026-12-18",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "headers": [],
+      "body": {},
+      "description": ""
+    },
+    {
+      "_id": "req_x13_1",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "18 Agenda del día · 200",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/clases-practicas/agenda?fecha=2026-12-18",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "headers": [],
+      "body": {},
+      "description": ""
+    },
+    {
+      "_id": "req_x13_2",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "19 PATCH dictar · 200",
+      "method": "PATCH",
+      "url": "{{ _.base }}/api/v1/clases-practicas/2/dictar",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "headers": [],
+      "body": {},
+      "description": ""
+    },
+    {
+      "_id": "req_x13_3",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "20 PATCH dictar otra vez · 409 (ya DICTADA)",
+      "method": "PATCH",
+      "url": "{{ _.base }}/api/v1/clases-practicas/2/dictar",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "headers": [],
+      "body": {},
+      "description": ""
+    },
+    {
+      "_id": "req_x13_4",
+      "_type": "request",
+      "parentId": "fld_13",
+      "name": "21 Disponibilidad sin fecha · 400",
+      "method": "GET",
+      "url": "{{ _.base }}/api/v1/clases-practicas/disponibilidad?vehiculoId=1",
+      "authentication": {
+        "type": "basic",
+        "username": "admin",
+        "password": "admin123"
+      },
+      "headers": [],
+      "body": {},
+      "description": ""
+    }
+  ]
+}
